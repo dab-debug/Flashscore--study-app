@@ -1,3 +1,7 @@
+> Provenance: snapshot of MAGAJIco/magajico (main @ 1dcc116). Full history lives in that repo. Older docs are in docs/archive. Licence: see LICENSE (all rights reserved).
+
+> Provenance: snapshot of MAGAJIco/magajico (main @ 1dcc116). Full history lives in that repo. Older docs are in docs/archive. Licence: see LICENSE (all rights reserved).
+
 # MagajiCo Sports Empire
 
 A comprehensive REST API for aggregating sports data from multiple sources including ESPN, RapidAPI, The Odds API, and more. Built with FastAPI and Python, providing a clean RESTful interface for accessing live sports data.
