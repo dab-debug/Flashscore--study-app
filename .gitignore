@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Next.js
+.next/
+out/
+build/
+
+# Production
+dist/
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env
+.env*.local
+
+# Vercel
+.vercel
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv
+*.log
+.pythonlibs/
+
+# ML Model artifacts
+model_data.pkl
+*.pkl
+# Env: real files never committed, templates are
+.env*
+!.env.example
+!.env.*.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pkl
+
+# Scratch uploads
+attached_assets/

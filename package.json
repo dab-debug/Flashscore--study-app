@@ -1,0 +1,61 @@
+{
+  "name": "magajico-sports-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MagajiCo Sports Platform - AI-Powered Sports Predictions & Analytics",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "next dev -p 5000 --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 5000 --hostname 0.0.0.0",
+    "lint": "next lint",
+    "api:dev": "python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload",
+    "api:start": "python -m uvicorn main:app --host 0.0.0.0 --port 8000",
+    "deploy:build": "npm run build",
+    "deploy:start": "npm run start"
+  },
+  "keywords": [
+    "sports",
+    "api",
+    "nfl",
+    "nba",
+    "mlb",
+    "soccer",
+    "odds",
+    "live-scores"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "@tanstack/react-query": "^5.90.10",
+    "@types/memoizee": "^0.4.12",
+    "@types/node": "^24.10.1",
+    "@vercel/analytics": "^1.5.0",
+    "connect-pg-simple": "^10.0.0",
+    "drizzle-kit": "^0.31.7",
+    "drizzle-orm": "^0.44.7",
+    "express-session": "^1.18.2",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.552.0",
+    "memoizee": "^0.4.17",
+    "next": "^16.0.4",
+    "next-intl": "^4.5.5",
+    "node-fetch": "^3.3.2",
+    "openid-client": "^6.8.1",
+    "passport": "^0.7.0",
+    "passport-strategy": "^1.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.17"
+  }
+}

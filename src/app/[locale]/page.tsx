@@ -1,0 +1,784 @@
+'use client';
+
+import React, { useState } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { Lightbulb, Brain, Sparkles, Zap, X, TrendingUp, Clock, Star, Menu, ChevronRight, Search, ChevronUp, ChevronDown, Eye, Lock, Settings, Mail, Shield, Trophy, BarChart3, Radio } from 'lucide-react';
+
+const COMPONENTS = [
+  'Predictions Dashboard',
+  'Live Matches Feed',
+  'ML Report Dashboard',
+  'User Profile',
+  'Settings Page',
+  'Leaderboard',
+  'Odds Display',
+  'Betting Recommendations',
+  'Social Features',
+  'Mobile Experience',
+];
+
+
+const AIBrainstormingModal = ({ component, isOpen, onClose }) => {
+  const [context, setContext] = useState('');
+  const [ideas, setIdeas] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const generateIdeas = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setIdeas([
+        {
+          title: 'Real-time Collaboration',
+          description: `Enable users to share ${component} insights with teams in real-time`,
+          priority: 'High',
+          effort: 'Medium',
+          aiScore: 92,
+        },
+        {
+          title: 'Smart Notifications',
+          description: 'AI-powered alerts based on user behavior patterns',
+          priority: 'Medium',
+          effort: 'Low',
+          aiScore: 88,
+        },
+        {
+          title: 'Predictive Analytics',
+          description: 'Machine learning models to forecast trends',
+          priority: 'High',
+          effort: 'High',
+          aiScore: 95,
+        },
+        {
+          title: 'Personalization Engine',
+          description: 'Adaptive UI based on user preferences and usage',
+          priority: 'Medium',
+          effort: 'Medium',
+          aiScore: 85,
+        },
+        {
+          title: 'Voice Commands',
+          description: 'Hands-free interaction with natural language processing',
+          priority: 'Low',
+          effort: 'High',
+          aiScore: 78,
+        },
+      ]);
+      setLoading(false);
+    }, 1500);
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Brain className="w-6 h-6 text-purple-500" />
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+              AI Ideas: {component}
+            </h2>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+          >
+            <X className="w-5 h-5 text-gray-500" />
+          </button>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Additional Context (Optional)
+            </label>
+            <textarea
+              value={context}
+              onChange={(e) => setContext(e.target.value)}
+              placeholder="e.g., Focus on mobile usability, improve performance, add social features..."
+              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              rows="3"
+            />
+          </div>
+
+          <button
+            onClick={generateIdeas}
+            disabled={loading}
+            className="w-full px-6 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-semibold hover:shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+          >
+            {loading ? (
+              <>
+                <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent" />
+                Generating Ideas...
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-5 h-5" />
+                Generate AI Ideas
+              </>
+            )}
+          </button>
+
+          {ideas.length > 0 && (
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                <Zap className="w-5 h-5 text-yellow-500" />
+                5 Innovative Ideas
+              </h3>
+              {ideas.map((idea, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg hover:border-purple-300 dark:hover:border-purple-600 transition-all"
+                >
+                  <div className="flex items-start justify-between mb-2">
+                    <h4 className="font-semibold text-gray-900 dark:text-white">
+                      {idea.title}
+                    </h4>
+                    <div className="flex items-center gap-1 px-2 py-1 bg-purple-100 dark:bg-purple-900/30 rounded-full">
+                      <Star className="w-4 h-4 text-purple-600" />
+                      <span className="text-sm font-medium text-purple-600 dark:text-purple-400">
+                        {idea.aiScore}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">
+                    {idea.description}
+                  </p>
+                  <div className="flex gap-2 flex-wrap">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-medium ${
+                        idea.priority === 'High'
+                          ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+                          : idea.priority === 'Medium'
+                          ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                          : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                      }`}
+                    >
+                      <TrendingUp className="w-3 h-3 inline mr-1" />
+                      {idea.priority} Priority
+                    </span>
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-medium ${
+                        idea.effort === 'High'
+                          ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400'
+                          : idea.effort === 'Medium'
+                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
+                          : 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400'
+                      }`}
+                    >
+                      <Clock className="w-3 h-3 inline mr-1" />
+                      {idea.effort} Effort
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const MenuDrawer = ({ isOpen, onClose, onSelectComponent, selectedComponent, onNavigate }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  if (!isOpen) return null;
+
+  return (
+    <>
+      <div 
+        className="fixed inset-0 bg-black/50 z-40 animate-fadeIn"
+        onClick={onClose}
+      />
+      
+      <div className="fixed top-0 left-0 bottom-0 w-72 sm:w-80 bg-white dark:bg-gray-900 shadow-2xl z-50 animate-slideInLeft overflow-y-auto">
+        <div className="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-800">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <Brain className="w-5 sm:w-6 h-5 sm:h-6 text-purple-500 flex-shrink-0" />
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white truncate">
+                Menu
+              </h2>
+            </div>
+            <button
+              onClick={onClose}
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors flex-shrink-0 ml-2"
+            >
+              <X className="w-5 h-5 text-gray-500" />
+            </button>
+          </div>
+          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+            Navigate or select a component
+          </p>
+        </div>
+
+        {/* Search Box */}
+        <div className="p-3 sm:p-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800">
+          <div className="flex items-center gap-2 bg-white dark:bg-gray-900 rounded-lg px-3 py-2 border border-gray-300 dark:border-gray-700">
+            <Search className="w-4 h-4 text-gray-500 flex-shrink-0" />
+            <input
+              type="text"
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="flex-1 bg-transparent border-none outline-none text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400"
+            />
+            {searchQuery && (
+              <button onClick={() => setSearchQuery('')} className="p-1 hover:opacity-70 flex-shrink-0">
+                <X className="w-4 h-4 text-gray-500" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Navigation Links */}
+        <div className="p-3 sm:p-4 border-b border-gray-200 dark:border-gray-800">
+          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-2 px-2">
+            Navigation
+          </h3>
+          <div className="space-y-1">
+            <button
+              onClick={() => {
+                onNavigate('home');
+                onClose();
+              }}
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Lightbulb className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-500 flex-shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white truncate">Home</span>
+            </button>
+            <button
+              onClick={() => {
+                onNavigate('predictions');
+                onClose();
+              }}
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Eye className="w-4 sm:w-5 h-4 sm:h-5 text-blue-500 flex-shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white truncate">Predictions</span>
+            </button>
+            <button
+              onClick={() => {
+                onNavigate('settings');
+                onClose();
+              }}
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Settings className="w-4 sm:w-5 h-4 sm:h-5 text-gray-500 flex-shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white truncate">Settings</span>
+            </button>
+            <button
+              onClick={() => {
+                onNavigate('contact');
+                onClose();
+              }}
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Mail className="w-4 sm:w-5 h-4 sm:h-5 text-green-500 flex-shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white truncate">Contact</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </>
+  );
+};
+
+export default function BrainstormPage() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [selectedComponent, setSelectedComponent] = useState('Predictions Dashboard');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activePage, setActivePage] = useState('home');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showConnectionStatus, setShowConnectionStatus] = useState(false);
+  const [connectionStatus] = useState('good'); // 'warning' | 'slow' | 'good'
+  const [searchActive, setSearchActive] = useState(false);
+  const [globalSearchQuery, setGlobalSearchQuery] = useState('');
+
+  const isActive = (path) => pathname?.includes(path);
+
+  const handleNavigate = (view) => {
+    setActivePage(view);
+    setMenuOpen(false);
+  };
+
+  const containerStyle = {
+    minHeight: '100vh',
+    background: 'linear-gradient(to bottom, #ffffff 0%, #f9fafb 100%)',
+  };
+
+  const navStyle = {
+    borderBottom: '1px solid #e5e7eb',
+    background: 'rgba(255, 255, 255, 0.8)',
+    backdropFilter: 'blur(4px)',
+    position: 'sticky',
+    top: 0,
+    zIndex: 30,
+  };
+
+  const selectionCardStyle = {
+    background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+    border: '2px solid #e5e7eb',
+    borderRadius: '12px',
+    padding: '24px',
+    marginBottom: '24px',
+    transform: 'perspective(1000px) rotateX(2deg) rotateY(-2deg)',
+    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.1)',
+    transition: 'all 0.3s ease',
+  };
+
+  const generateButtonStyle = {
+    width: '100%',
+    padding: '16px 24px',
+    background: 'linear-gradient(to right, #3b82f6 0%, #a855f7 50%, #ec4899 100%)',
+    color: 'white',
+    border: 'none',
+    borderRadius: '8px',
+    fontWeight: '600',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '12px',
+    fontSize: '16px',
+    transition: 'all 0.3s ease',
+    boxShadow: '0 10px 25px rgba(0, 0, 0, 0.1)',
+  };
+
+  const infoBoxStyle = {
+    marginTop: '32px',
+    padding: '24px',
+    background: '#dbeafe',
+    border: '1px solid #bfdbfe',
+    borderRadius: '8px',
+  };
+
+  const navButtonStyle = {
+    padding: '8px 16px',
+    background: 'transparent',
+    color: '#4b5563',
+    border: 'none',
+    borderRadius: '8px',
+    cursor: 'pointer',
+    fontSize: '14px',
+    fontWeight: '500',
+    transition: 'all 0.3s ease',
+  };
+
+  const activeNavButtonStyle = {
+    ...navButtonStyle,
+    background: '#a855f7',
+    color: 'white',
+    boxShadow: '0 4px 15px rgba(168, 85, 247, 0.4)',
+  };
+
+  return (
+    <div style={containerStyle} suppressHydrationWarning>
+      {/* Top Navigation */}
+      <nav style={navStyle}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <button
+                onClick={() => setMenuOpen(true)}
+                style={{ padding: '8px', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '12px', transition: 'all 0.3s ease' }}
+                title="Menu"
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '24px', height: '24px', justifyContent: 'center' }}>
+                  <div style={{ height: '2px', background: '#374151', borderRadius: '1px' }}></div>
+                  <div style={{ height: '2px', background: '#374151', borderRadius: '1px' }}></div>
+                </div>
+              </button>
+              <button
+                style={{ padding: '8px 16px', background: '#f3f4f6', border: 'none', cursor: 'pointer', borderRadius: '20px', transition: 'all 0.3s ease', fontSize: '14px', color: '#4b5563', fontWeight: '500' }}
+                title="Current Page"
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(168, 85, 247, 0.2)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(168, 85, 247, 0.3)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = '#f3f4f6';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
+              >
+                Dashboard
+              </button>
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <button 
+                onClick={() => handleNavigate('home')}
+                style={{...navButtonStyle, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: '16px', borderRight: '1px solid #e5e7eb', ...(activePage === 'home' ? activeNavButtonStyle : {})}}
+                onMouseEnter={(e) => { 
+                  e.currentTarget.style.background = 'rgba(168, 85, 247, 0.15)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(168, 85, 247, 0.3)';
+                  e.currentTarget.style.cursor = 'none';
+                }}
+                onMouseLeave={(e) => { 
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.cursor = 'pointer';
+                }}
+              >
+                <Lightbulb className="w-5 h-5" style={{ color: activePage === 'home' ? 'white' : '#4b5563', filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15))' }} />
+              </button>
+              <button
+                onClick={() => { setActivePage('live'); router.push('/en/live'); }}
+                style={{...navButtonStyle, display: 'flex', alignItems: 'center', justifyContent: 'center', ...(activePage === 'live' ? activeNavButtonStyle : {})}}
+                onMouseEnter={(e) => { 
+                  e.currentTarget.style.background = 'rgba(168, 85, 247, 0.15)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(168, 85, 247, 0.3)';
+                  e.currentTarget.style.cursor = 'none';
+                }}
+                onMouseLeave={(e) => { 
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.cursor = 'pointer';
+                }}
+              >
+                <Radio className="w-5 h-5" style={{ color: activePage === 'live' ? 'white' : '#4b5563', filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15))' }} />
+              </button>
+              <button
+                onClick={() => { setActivePage('secrets'); router.push('/en/secrets'); }}
+                style={{...navButtonStyle, display: 'flex', alignItems: 'center', justifyContent: 'center', ...(activePage === 'secrets' ? activeNavButtonStyle : {})}}
+                onMouseEnter={(e) => { 
+                  e.currentTarget.style.background = 'rgba(168, 85, 247, 0.15)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(168, 85, 247, 0.3)';
+                  e.currentTarget.style.cursor = 'none';
+                }}
+                onMouseLeave={(e) => { 
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.cursor = 'pointer';
+                }}
+              >
+                <Lock className="w-5 h-5" style={{ color: activePage === 'secrets' ? 'white' : '#4b5563', filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15))' }} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+      
+      <MenuDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} onSelectComponent={setSelectedComponent} selectedComponent={selectedComponent} onNavigate={handleNavigate} />
+
+      <div style={{ maxWidth: '896px', margin: '0 auto', padding: '16px', paddingBottom: '96px' }}>
+        {/* Title Section */}
+        <div style={{ marginBottom: '24px', paddingBottom: '24px' }}>
+          <h1 style={{ fontSize: '48px', fontWeight: 'bold', color: '#1f2937', marginBottom: '8px' }}>
+            Home
+          </h1>
+          <p style={{ color: '#3b82f6', fontSize: '16px', fontWeight: '500' }}>
+            Try the new experience
+          </p>
+        </div>
+
+        {/* Current Selection Card */}
+        <div style={selectionCardStyle}>
+          <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <div>
+              <p style={{ fontSize: '12px', color: '#9333ea', fontWeight: '500', marginBottom: '4px' }}>
+                Currently Selected
+              </p>
+              <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1f2937', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Brain className="w-5 h-5" style={{ color: '#a855f7' }} />
+                <span>{selectedComponent}</span>
+              </h2>
+            </div>
+            <button
+              onClick={() => setMenuOpen(true)}
+              style={{
+                padding: '8px 16px',
+                background: 'white',
+                color: '#9333ea',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontWeight: '500',
+                fontSize: '14px',
+                transition: 'all 0.3s ease',
+              }}
+            >
+              Change
+            </button>
+          </div>
+          <p style={{ color: '#4b5563', fontSize: '14px' }}>
+            Click the button below to generate AI-powered feature ideas for this component.
+          </p>
+        </div>
+
+        {/* Generate Button */}
+        <button
+          onClick={() => setIsBrainstormOpen(true)}
+          style={generateButtonStyle}
+          onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.2)'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)'; }}
+        >
+          <Sparkles className="w-5 h-5" />
+          <span>Generate Ideas for {selectedComponent}</span>
+          <Zap className="w-5 h-5" />
+        </button>
+
+        {/* Try Betting Manager CTA */}
+        <Link href="/en/betslip" style={{ textDecoration: 'none' }}>
+          <div style={{
+            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            borderRadius: '12px',
+            padding: '24px',
+            marginBottom: '24px',
+            cursor: 'pointer',
+            transition: 'all 0.3s ease',
+            border: '2px solid transparent',
+            boxShadow: '0 10px 30px rgba(102, 126, 234, 0.3)',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-4px)';
+            e.currentTarget.style.boxShadow = '0 15px 40px rgba(102, 126, 234, 0.5)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 10px 30px rgba(102, 126, 234, 0.3)';
+          }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div>
+                <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'white', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <Brain className="w-6 h-6" />
+                  Try Betting Manager
+                </h3>
+                <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '14px' }}>
+                  Chat with Magajico CEO to manage your bets with AI. Organize your betting slip and get responsible gaming reminders.
+                </p>
+              </div>
+              <ChevronRight className="w-6 h-6" style={{ color: 'white', flexShrink: 0 }} />
+            </div>
+          </div>
+        </Link>
+
+        {/* Info Box */}
+        <div style={infoBoxStyle}>
+          <h3 style={{ fontWeight: '600', color: '#1e40af', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '16px' }}>
+            <Brain className="w-5 h-5" />
+            How It Works
+          </h3>
+          <ul style={{ color: '#1e3a8a', fontSize: '14px', lineHeight: '1.6' }}>
+            <li>• Open the menu to select a component from MagajiCo</li>
+            <li>• Add optional context about what you want to improve</li>
+            <li>• AI will generate 5 innovative feature ideas</li>
+            <li>• Each idea includes priority, effort level, and AI potential score</li>
+            <li>• Use insights to plan your next development sprint</li>
+          </ul>
+        </div>
+
+      </div>
+
+
+      {/* Why Choose Us Section */}
+      <section style={{ backgroundColor: '#f3f3f3', padding: '60px 24px', marginBottom: '80px' }} className="dark:bg-[#1c1c1e]">
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <h2 style={{ fontSize: '32px', fontWeight: 700, color: '#0f1111', marginBottom: '48px', textAlign: 'center', letterSpacing: '0.5px' }} className="dark:text-white">Why Choose Us?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '32px 24px', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', border: '1px solid #d5d9d9' }} className="dark:bg-[#2c2c2e] dark:border-[#38383a]">
+              <div style={{ width: '56px', height: '56px', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#ff9900', borderRadius: '12px' }}>
+                <Shield className="w-7 h-7 text-white" />
+              </div>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#0f1111', marginBottom: '12px' }} className="dark:text-white">Verified Sources</h3>
+              <p style={{ fontSize: '13px', color: '#565959', lineHeight: '1.6' }} className="dark:text-gray-400">All predictions from trusted, industry-leading platforms</p>
+            </div>
+
+            <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '32px 24px', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', border: '1px solid #d5d9d9' }} className="dark:bg-[#2c2c2e] dark:border-[#38383a]">
+              <div style={{ width: '56px', height: '56px', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#ff9900', borderRadius: '12px' }}>
+                <Zap className="w-7 h-7 text-white" />
+              </div>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#0f1111', marginBottom: '12px' }} className="dark:text-white">Real-Time Updates</h3>
+              <p style={{ fontSize: '13px', color: '#565959', lineHeight: '1.6' }} className="dark:text-gray-400">Live data synchronization every 60 seconds</p>
+            </div>
+
+            <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '32px 24px', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', border: '1px solid #d5d9d9' }} className="dark:bg-[#2c2c2e] dark:border-[#38383a]">
+              <div style={{ width: '56px', height: '56px', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#ff9900', borderRadius: '12px' }}>
+                <Trophy className="w-7 h-7 text-white" />
+              </div>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#0f1111', marginBottom: '12px' }} className="dark:text-white">High Accuracy</h3>
+              <p style={{ fontSize: '13px', color: '#565959', lineHeight: '1.6' }} className="dark:text-gray-400">Consistently delivers winning predictions with proven track record</p>
+            </div>
+
+            <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '32px 24px', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', border: '1px solid #d5d9d9' }} className="dark:bg-[#2c2c2e] dark:border-[#38383a]">
+              <div style={{ width: '56px', height: '56px', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#ff9900', borderRadius: '12px' }}>
+                <BarChart3 className="w-7 h-7 text-white" />
+              </div>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#0f1111', marginBottom: '12px' }} className="dark:text-white">Multi-Source Analysis</h3>
+              <p style={{ fontSize: '13px', color: '#565959', lineHeight: '1.6' }} className="dark:text-gray-400">Compare predictions from three premium sources in one place</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Google Style Search Overlay */}
+      {searchActive && (
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(255,255,255,0.98)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '80px 24px 24px' }} className="dark:bg-[#1a1a1a]">
+          <div style={{ width: '100%', maxWidth: '600px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: 'white', border: '1px solid #d5d9d9', borderRadius: '24px', padding: '12px 16px', marginBottom: '24px' }} className="dark:bg-[#2c2c2e] dark:border-[#38383a]">
+              <Search className="w-5 h-5" style={{ color: '#999' }} />
+              <input
+                type="text"
+                autoFocus
+                value={globalSearchQuery}
+                onChange={(e) => setGlobalSearchQuery(e.target.value)}
+                placeholder="Search predictions, teams, leagues..."
+                style={{ flex: 1, border: 'none', outline: 'none', fontSize: '16px', backgroundColor: 'transparent' }}
+                className="dark:text-white dark:placeholder-gray-500"
+              />
+              <button
+                onClick={() => { setSearchActive(false); setGlobalSearchQuery(''); }}
+                style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#999', fontSize: '20px' }}
+              >
+                ✕
+              </button>
+            </div>
+
+            {globalSearchQuery && (
+              <div style={{ backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', padding: '16px', maxHeight: '70vh', overflowY: 'auto' }} className="dark:bg-[#2c2c2e]">
+                <div style={{ fontSize: '12px', color: '#999', marginBottom: '12px', fontWeight: 500 }} className="dark:text-gray-400">
+                  Search results for "{globalSearchQuery}"
+                </div>
+                <div style={{ color: '#0f1111', fontSize: '14px', padding: '20px', textAlign: 'center', marginBottom: '16px' }} className="dark:text-gray-300">
+                  <p>🔍 Searching through predictions, teams, and matches...</p>
+                </div>
+                <button
+                  onClick={() => setSearchActive(false)}
+                  style={{
+                    width: '100%',
+                    padding: '12px 16px',
+                    background: 'linear-gradient(to right, #3b82f6 0%, #a855f7 50%, #ec4899 100%)',
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '8px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    fontSize: '14px',
+                    transition: 'all 0.3s ease',
+                  }}
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Generate Ideas
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Minimal Search Bar When Active */}
+      {searchActive && (
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, height: '12px', backgroundColor: 'transparent', backdropFilter: 'blur(8px)', zIndex: 99 }} />
+      )}
+
+      {/* Bottom Navigation */}
+      <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, background: searchActive ? 'transparent' : 'white', borderTop: searchActive ? 'none' : '1px solid #e5e7eb', zIndex: 30, height: searchActive ? '12px' : 'auto', display: searchActive ? 'none' : 'block' }}>
+        <div style={{ padding: searchActive ? '0' : '8px 16px', display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>
+          <button 
+            onClick={() => router.push('/en/live')}
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', color: '#4b5563', background: 'transparent', border: 'none', cursor: 'pointer', padding: '8px', transition: 'all 0.3s ease' }}
+            title="Live Matches"
+          >
+            <div style={{ width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: '8px', height: '8px', background: '#ef4444', borderRadius: '50%', animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite' }} />
+            </div>
+            <span style={{ fontSize: '12px', fontWeight: '500' }}>Live</span>
+          </button>
+          <button 
+            onClick={() => router.push('/en/secrets')}
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', color: '#4b5563', background: 'transparent', border: 'none', cursor: 'pointer', padding: '8px', transition: 'all 0.3s ease' }}
+            title="Secret Features"
+          >
+            <Lock className="w-5 h-5" style={{ color: '#6366f1' }} />
+            <span style={{ fontSize: '12px', fontWeight: '500' }}>Secret</span>
+          </button>
+        </div>
+      </nav>
+
+      <style>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes slideInLeft {
+          from {
+            transform: translateX(-100%);
+          }
+          to {
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes fadeInOverlay {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 0.5s ease-out;
+        }
+
+        .animate-slideUp {
+          animation: slideUp 0.4s ease-out;
+          animation-fill-mode: both;
+        }
+
+        .animate-slideInLeft {
+          animation: slideInLeft 0.3s ease-out;
+        }
+
+        @keyframes pulse-green {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.5;
+          }
+        }
+
+        @keyframes pulse-yellow {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.4;
+          }
+        }
+
+        .animate-fadeInOverlay {
+          animation: fadeInOverlay 0.3s ease-out;
+        }
+      `}</style>
+    </div>
+  );
+}
