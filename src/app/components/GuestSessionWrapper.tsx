@@ -18,7 +18,7 @@ export default function GuestSessionWrapper({ children }: GuestSessionWrapperPro
 
   return (
     <>
-      {isGuest && (
+      {isGuest && process.env.NEXT_PUBLIC_AUTH_ENABLED === 'true' && (
         <GuestTimer
           isVisible={showTimer || sessionExpired}
           timeRemaining={timeRemaining}
