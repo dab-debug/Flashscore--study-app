@@ -45,6 +45,8 @@ export function AuthNav() {
     );
   }
 
+  if (process.env.NEXT_PUBLIC_AUTH_ENABLED !== 'true') return null;
+
   return (
     <Link
       href="/en/login"
