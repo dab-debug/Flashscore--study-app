@@ -1,5 +1,6 @@
 "use client";
 
+import { getApiBaseUrl } from "../../lib/api";
 import { useState, useEffect } from "react";
 import type { HealthData } from "../../../shared/health";
 
@@ -11,7 +12,7 @@ export default function BackendHealthStatus() {
   useEffect(() => {
     const checkHealth = async () => {
       try {
-        const response = await fetch(`http://${process.env.NEXT_PUBLIC_REPLIT_DEV_DOMAIN?.split(',')[0]}:8000/api/health`, {
+        const response = await fetch(`${getApiBaseUrl()}/api/health`, {
           method: 'GET',
           headers: { 'Accept': 'application/json' },
         });

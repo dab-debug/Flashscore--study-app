@@ -1,5 +1,6 @@
 "use client";
 
+import { getApiBaseUrl } from "../../lib/api";
 import { useState, useEffect } from "react";
 
 interface Prediction {
@@ -29,7 +30,7 @@ export default function PredictionsDashboard() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'mybets' | 'statarea' | 'flashscore'>('mybets');
 
-  const API_BASE = `https://${process.env.NEXT_PUBLIC_REPLIT_DEV_DOMAIN?.split(',')[0]}:8000`;
+  const API_BASE = getApiBaseUrl();
 
   useEffect(() => {
     const fetchPredictions = async () => {
