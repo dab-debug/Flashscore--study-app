@@ -1,5 +1,6 @@
 "use client";
 
+import { getApiBaseUrl } from "@/lib/api";
 import React, { useState, useEffect } from "react";
 import { Brain, CheckCircle, AlertCircle, TrendingUp, Zap, Database } from "lucide-react";
 
@@ -23,7 +24,7 @@ export default function MLReportPage() {
   useEffect(() => {
     const fetchStatus = async () => {
       try {
-        const response = await fetch("http://localhost:8000/api/ml/status");
+        const response = await fetch(`${getApiBaseUrl()}/api/ml/status`);
         if (!response.ok) throw new Error("Failed to fetch model status");
         const data = await response.json();
         setModelStatus(data);
