@@ -22,7 +22,7 @@ interface LiveMatch {
 
 type SportFilter = 'all' | 'Football' | 'Basketball' | 'Baseball' | 'Soccer';
 
-const MenuDrawer = ({ isOpen, onClose, onNavigate }) => {
+const MenuDrawer = ({ isOpen, onClose, onNavigate }: { isOpen: boolean; onClose: () => void; onNavigate: (view: string) => void }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   if (!isOpen) return null;

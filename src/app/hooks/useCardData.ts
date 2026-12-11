@@ -13,7 +13,7 @@ export const useMyBetsData = () => {
     error: null,
   });
 
-  const fetch = async () => {
+  const load = async () => {
     setState(prev => ({ ...prev, isLoading: true }));
     try {
       const response = await fetch('/api/predictions/mybets');
@@ -30,10 +30,10 @@ export const useMyBetsData = () => {
   };
 
   useEffect(() => {
-    fetch();
+    load();
   }, []);
 
-  return { ...state, refetch: fetch };
+  return { ...state, refetch: load };
 };
 
 export const useScorePredictionData = () => {
@@ -43,7 +43,7 @@ export const useScorePredictionData = () => {
     error: null,
   });
 
-  const fetch = async () => {
+  const load = async () => {
     setState(prev => ({ ...prev, isLoading: true }));
     try {
       const response = await fetch('/api/predictions/scoreprediction');
@@ -60,10 +60,10 @@ export const useScorePredictionData = () => {
   };
 
   useEffect(() => {
-    fetch();
+    load();
   }, []);
 
-  return { ...state, refetch: fetch };
+  return { ...state, refetch: load };
 };
 
 export const useStatAreaData = () => {
@@ -73,7 +73,7 @@ export const useStatAreaData = () => {
     error: null,
   });
 
-  const fetch = async () => {
+  const load = async () => {
     setState(prev => ({ ...prev, isLoading: true }));
     try {
       const response = await fetch('/api/predictions/statarea');
@@ -90,8 +90,8 @@ export const useStatAreaData = () => {
   };
 
   useEffect(() => {
-    fetch();
+    load();
   }, []);
 
-  return { ...state, refetch: fetch };
+  return { ...state, refetch: load };
 };

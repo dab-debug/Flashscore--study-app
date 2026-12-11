@@ -7,7 +7,7 @@ import MagajicoCEO from '@/app/components/MagajicoCEO';
 import GamblingReminder from '@/app/components/GamblingReminder';
 import PageNav from '@/app/components/PageNav';
 
-const MenuDrawer = ({ isOpen, onClose, onNavigate }) => {
+const MenuDrawer = ({ isOpen, onClose, onNavigate }: { isOpen: boolean; onClose: () => void; onNavigate: (view: string) => void }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   if (!isOpen) return null;

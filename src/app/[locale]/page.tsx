@@ -19,9 +19,11 @@ const COMPONENTS = [
 ];
 
 
-const AIBrainstormingModal = ({ component, isOpen, onClose }) => {
+type Idea = { title: string; description: string; priority: string; effort: string; aiScore: number };
+
+const AIBrainstormingModal = ({ component, isOpen, onClose }: { component: string; isOpen: boolean; onClose: () => void }) => {
   const [context, setContext] = useState('');
-  const [ideas, setIdeas] = useState([]);
+  const [ideas, setIdeas] = useState<Idea[]>([]);
   const [loading, setLoading] = useState(false);
 
   const generateIdeas = () => {
@@ -98,7 +100,7 @@ const AIBrainstormingModal = ({ component, isOpen, onClose }) => {
               onChange={(e) => setContext(e.target.value)}
               placeholder="e.g., Focus on mobile usability, improve performance, add social features..."
               className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              rows="3"
+              rows={3}
             />
           </div>
 
@@ -181,7 +183,7 @@ const AIBrainstormingModal = ({ component, isOpen, onClose }) => {
   );
 };
 
-const MenuDrawer = ({ isOpen, onClose, onSelectComponent, selectedComponent, onNavigate }) => {
+const MenuDrawer = ({ isOpen, onClose, onSelectComponent, selectedComponent, onNavigate }: { isOpen: boolean; onClose: () => void; onSelectComponent: (c: string) => void; selectedComponent: string; onNavigate: (view: string) => void }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   if (!isOpen) return null;
@@ -292,6 +294,7 @@ export default function BrainstormPage() {
   const pathname = usePathname();
   const [selectedComponent, setSelectedComponent] = useState('Predictions Dashboard');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isBrainstormOpen, setIsBrainstormOpen] = useState(false);
   const [activePage, setActivePage] = useState('home');
   const [searchQuery, setSearchQuery] = useState('');
   const [showConnectionStatus, setShowConnectionStatus] = useState(false);
@@ -299,9 +302,9 @@ export default function BrainstormPage() {
   const [searchActive, setSearchActive] = useState(false);
   const [globalSearchQuery, setGlobalSearchQuery] = useState('');
 
-  const isActive = (path) => pathname?.includes(path);
+  const isActive = (path: string) => pathname?.includes(path);
 
-  const handleNavigate = (view) => {
+  const handleNavigate = (view: string) => {
     setActivePage(view);
     setMenuOpen(false);
   };
@@ -311,7 +314,7 @@ export default function BrainstormPage() {
     background: 'linear-gradient(to bottom, #ffffff 0%, #f9fafb 100%)',
   };
 
-  const navStyle = {
+  const navStyle: React.CSSProperties = {
     borderBottom: '1px solid #e5e7eb',
     background: 'rgba(255, 255, 255, 0.8)',
     backdropFilter: 'blur(4px)',
@@ -462,6 +465,7 @@ export default function BrainstormPage() {
         </div>
       </nav>
       
+      <AIBrainstormingModal component={selectedComponent} isOpen={isBrainstormOpen} onClose={() => setIsBrainstormOpen(false)} />
       <MenuDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} onSelectComponent={setSelectedComponent} selectedComponent={selectedComponent} onNavigate={handleNavigate} />
 
       <div style={{ maxWidth: '896px', margin: '0 auto', padding: '16px', paddingBottom: '96px' }}>

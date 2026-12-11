@@ -16,7 +16,9 @@ export const cachedFetch = async (url: string, options = {}) => {
   }
 
   try {
-    const response = await fetch(url, { ...options, timeout: 5000 });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const response = await fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();

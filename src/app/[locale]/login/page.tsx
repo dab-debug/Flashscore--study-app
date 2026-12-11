@@ -40,7 +40,7 @@ export default function LoginPage() {
         }
 
         // Store username in localStorage
-        localStorage.setItem('user_username', trimmedUsername);
+        localStorage.setItem('user_username', username.trim());
         
         // Small delay to ensure localStorage is written
         setTimeout(() => {

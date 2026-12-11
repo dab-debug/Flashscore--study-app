@@ -1,3 +1,4 @@
+type PerfWithMemory = Performance & { memory?: { usedJSHeapSize: number; jsHeapSizeLimit: number } };
 
 'use client';
 
@@ -25,9 +26,9 @@ export function usePerformanceMonitor(componentName: string) {
     if (process.env.NODE_ENV === 'development') {
       console.log(`📊 [${componentName}] Performance Metrics:`, {
         renderTime: `${renderTime.toFixed(2)}ms`,
-        memory: performance.memory ? 
-          `${(performance.memory.usedJSHeapSize / 1048576).toFixed(2)}MB` : 
-          'N/A'
+        memory: (performance as PerfWithMemory).memory?.usedJSHeapSize !== undefined
+          ? `${((performance as PerfWithMemory).memory!.usedJSHeapSize / 1048576).toFixed(2)}MB`
+          : 'N/A'
       });
     }
 

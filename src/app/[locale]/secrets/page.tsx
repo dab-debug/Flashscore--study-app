@@ -26,7 +26,7 @@ interface SecretMatchCardProps {
   starredCount: Record<string, number>;
 }
 
-const MenuDrawer = ({ isOpen, onClose, onNavigate }) => {
+const MenuDrawer = ({ isOpen, onClose, onNavigate }: { isOpen: boolean; onClose: () => void; onNavigate: (view: string) => void }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   if (!isOpen) return null;
@@ -503,7 +503,7 @@ export default function SecretsPage({ params }: { params: Promise<{ locale: stri
                       >
                         {day}
                       </button>
-                      <span style={{ fontSize: '9px', fontWeight: 600, color: marketDayColors[marketDay], letterSpacing: '0.3px', minHeight: '10px' }} className="dark:text-opacity-80">
+                      <span style={{ fontSize: '9px', fontWeight: 600, color: marketDayColors[marketDay as keyof typeof marketDayColors], letterSpacing: '0.3px', minHeight: '10px' }} className="dark:text-opacity-80">
                         {marketDay}
                       </span>
                     </div>

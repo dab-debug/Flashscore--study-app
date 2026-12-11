@@ -12,7 +12,7 @@ module.exports = {
   
   // Build configuration
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   
   // Output configuration for static export if needed
